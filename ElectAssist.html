@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectAssist — Your Election Guide 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0f1e;
+  --surface: #111827;
+  --surface2: #1a2236;
+  --border: rgba(255,255,255,0.08);
+  --primary: #f97316;
+  --primary-glow: rgba(249,115,22,0.25);
+  --accent: #3b82f6;
+  --accent2: #8b5cf6;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --success: #22c55e;
+  --error: #ef4444;
+  --card-bg: rgba(17,24,39,0.9);
+  --card-border: rgba(255,255,255,0.07);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  min-height:100vh;
+}
+
+/* ─── Background ─── */
+.bg-canvas{
+  position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+}
+.orb{
+  position:absolute;border-radius:50%;filter:blur(120px);opacity:0.18;
+}
+.orb-1{width:700px;height:700px;top:-200px;left:-200px;background:var(--primary);animation:drift1 18s ease-in-out infinite alternate;}
+.orb-2{width:600px;height:600px;bottom:-200px;right:-100px;background:var(--accent);animation:drift2 22s ease-in-out infinite alternate;}
+.orb-3{width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);background:var(--accent2);opacity:0.10;animation:drift3 14s ease-in-out infinite alternate;}
+@keyframes drift1{0%{transform:translate(0,0)}100%{transform:translate(80px,80px)}}
+@keyframes drift2{0%{transform:translate(0,0)}100%{transform:translate(-60px,-60px)}}
+@keyframes drift3{0%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(1.3)}}
+
+/* ─── Layout ─── */
+.container{max-width:1140px;margin:0 auto;padding:0 2rem;}
+
+/* ─── Header ─── */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,15,30,0.8);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  height:68px;
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;height:68px;
+  max-width:1140px;margin:0 auto;padding:0 2rem;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;
+  color:var(--text);text-decoration:none;letter-spacing:-0.01em;
+}
+.logo-dot{
+  width:10px;height:10px;border-radius:50%;
+  background:var(--primary);
+  box-shadow:0 0 12px var(--primary);
+}
+nav{display:flex;align-items:center;gap:0.25rem;}
+nav a{
+  color:var(--muted);text-decoration:none;font-size:0.875rem;font-weight:500;
+  padding:0.4rem 0.75rem;border-radius:8px;
+  transition:all 0.2s;
+}
+nav a:hover{color:var(--text);background:rgba(255,255,255,0.06);}
+.lang-sel{
+  background:rgba(255,255,255,0.06);
+  color:var(--text);border:1px solid var(--border);
+  padding:0.35rem 0.6rem;border-radius:8px;
+  font-family:'DM Sans',sans-serif;font-size:0.8rem;cursor:pointer;
+  margin-left:0.5rem;
+}
+.lang-sel:focus{outline:none;border-color:var(--primary);}
+
+/* ─── Hero ─── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding-top:68px;
+  position:relative;z-index:1;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+  padding:4rem 2rem;max-width:1140px;margin:0 auto;width:100%;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(249,115,22,0.12);
+  border:1px solid rgba(249,115,22,0.3);
+  color:var(--primary);
+  padding:0.35rem 0.9rem;border-radius:20px;
+  font-size:0.75rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero-badge-dot{width:6px;height:6px;border-radius:50%;background:var(--primary);animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,5vw,4.2rem);
+  font-weight:900;line-height:1.05;
+  letter-spacing:-0.02em;
+  margin-bottom:1.5rem;
+}
+.text-gradient{
+  background:linear-gradient(135deg,var(--primary),#facc15);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-desc{color:var(--muted);font-size:1.1rem;line-height:1.7;max-width:480px;margin-bottom:2rem;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;}
+
+/* ─── Buttons ─── */
+.btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:0.75rem 1.5rem;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:600;
+  cursor:pointer;transition:all 0.25s;border:none;text-decoration:none;
+}
+.btn-primary{
+  background:var(--primary);color:#0a0f1e;
+  box-shadow:0 4px 20px var(--primary-glow);
+}
+.btn-primary:hover{background:#fb923c;transform:translateY(-2px);box-shadow:0 8px 30px var(--primary-glow);}
+.btn-ghost{background:rgba(255,255,255,0.07);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{background:rgba(255,255,255,0.12);transform:translateY(-2px);}
+.btn-sm{padding:0.5rem 1rem;font-size:0.85rem;}
+
+/* ─── Hero Visual ─── */
+.hero-visual{position:relative;}
+.voting-card{
+  background:var(--surface);
+  border:1px solid var(--card-border);
+  border-radius:20px;padding:2rem;
+  box-shadow:0 20px 60px rgba(0,0,0,0.5),0 0 0 1px rgba(255,255,255,0.04);
+}
+.vc-header{display:flex;align-items:center;gap:12px;margin-bottom:1.5rem;}
+.vc-icon{
+  width:44px;height:44px;border-radius:12px;
+  background:linear-gradient(135deg,var(--primary),#facc15);
+  display:flex;align-items:center;justify-content:center;font-size:1.3rem;
+}
+.vc-title{font-family:'Playfair Display',serif;font-weight:700;font-size:1rem;}
+.vc-sub{font-size:0.75rem;color:var(--muted);}
+.stat-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;}
+.stat-box{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:12px;padding:1rem;
+}
+.stat-num{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;line-height:1;}
+.stat-lbl{font-size:0.7rem;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;}
+.turnout-bar-wrap{margin-bottom:1.2rem;}
+.bar-label{display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);margin-bottom:6px;}
+.bar-track{height:8px;background:rgba(255,255,255,0.06);border-radius:4px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--primary),#facc15);transition:width 1s ease;}
+.vc-chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{
+  padding:0.3rem 0.65rem;border-radius:20px;font-size:0.72rem;font-weight:600;
+  background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);color:var(--primary);
+}
+
+/* ─── Section ─── */
+section{position:relative;z-index:1;}
+.section-head{text-align:center;margin-bottom:3.5rem;}
+.section-label{
+  display:inline-block;font-size:0.72rem;font-weight:600;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--primary);margin-bottom:0.75rem;
+}
+.section-head h2{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,2.8rem);font-weight:700;
+  margin-bottom:0.75rem;
+}
+.section-head p{color:var(--muted);max-width:540px;margin:0 auto;}
+
+/* ─── Timeline ─── */
+.timeline-section{padding:6rem 0;}
+.tl-tabs{display:flex;justify-content:center;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+.tl-tab{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  color:var(--muted);padding:0.6rem 1.4rem;border-radius:25px;
+  font-size:0.875rem;font-weight:500;cursor:pointer;transition:all 0.25s;font-family:'DM Sans',sans-serif;
+}
+.tl-tab:hover{color:var(--text);background:rgba(255,255,255,0.08);}
+.tl-tab.active{background:var(--primary);color:#0a0f1e;border-color:var(--primary);font-weight:600;}
+.tl-panel{
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:20px;overflow:hidden;
+  box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+.tl-phase{display:none;padding:2.5rem;gap:2.5rem;align-items:flex-start;}
+.tl-phase.active{display:flex;}
+.tl-phase-icon{
+  font-size:2.5rem;
+  background:rgba(249,115,22,0.1);border:1px solid rgba(249,115,22,0.2);
+  border-radius:16px;padding:1rem;flex-shrink:0;
+}
+.tl-phase-content{flex:1;}
+.phase-date{font-size:0.78rem;color:var(--primary);font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:0.5rem;}
+.tl-phase-content h3{font-family:'Playfair Display',serif;font-size:1.5rem;margin-bottom:0.75rem;}
+.tl-phase-content p{color:var(--muted);line-height:1.7;margin-bottom:1rem;}
+.tl-list{list-style:none;}
+.tl-list li{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:0.9rem;padding:0.35rem 0;}
+.tl-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--primary);flex-shrink:0;}
+
+/* ─── Steps Wizard ─── */
+.steps-section{padding:6rem 0;background:linear-gradient(180deg,transparent,rgba(249,115,22,0.03),transparent);}
+.wizard-progress{display:flex;align-items:center;justify-content:center;margin-bottom:3rem;gap:0;}
+.step-dot{
+  width:36px;height:36px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.8rem;font-weight:700;
+  background:var(--surface2);border:2px solid var(--border);color:var(--muted);
+  transition:all 0.3s;flex-shrink:0;
+}
+.step-dot.active{background:var(--primary);border-color:var(--primary);color:#0a0f1e;box-shadow:0 0 20px var(--primary-glow);}
+.step-dot.done{background:var(--success);border-color:var(--success);color:#0a0f1e;}
+.step-connector{height:2px;width:60px;background:var(--border);transition:background 0.3s;}
+.step-connector.done{background:var(--success);}
+.wizard-panels{position:relative;}
+.wizard-panel{display:none;}
+.wizard-panel.active{display:block;}
+.wizard-card{
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:20px;padding:2.5rem;max-width:700px;margin:0 auto;
+  box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+.wizard-card h3{font-family:'Playfair Display',serif;font-size:1.6rem;margin-bottom:0.5rem;}
+.wizard-card > p{color:var(--muted);margin-bottom:1.5rem;}
+.check-list{list-style:none;margin-bottom:1.5rem;}
+.check-list li{
+  display:flex;align-items:center;gap:10px;
+  padding:0.6rem 0;border-bottom:1px solid var(--border);
+  font-size:0.95rem;
+}
+.check-list li:last-child{border-bottom:none;}
+.check-list li input[type=checkbox]{
+  width:18px;height:18px;accent-color:var(--primary);cursor:pointer;flex-shrink:0;
+}
+.wizard-nav{display:flex;gap:1rem;margin-top:1.5rem;}
+
+/* ─── Voter Verify ─── */
+.verify-inputs{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;}
+.input-wrap{display:flex;flex-direction:column;gap:6px;}
+.input-wrap label{font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;}
+.input-wrap input, .input-wrap select{
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--border);
+  color:var(--text);padding:0.7rem 0.9rem;
+  border-radius:10px;font-family:'DM Sans',sans-serif;
+  font-size:0.95rem;transition:all 0.2s;
+}
+.input-wrap input:focus,.input-wrap select:focus{
+  outline:none;border-color:var(--primary);
+  background:rgba(249,115,22,0.05);
+  box-shadow:0 0 0 3px rgba(249,115,22,0.1);
+}
+.input-wrap select option{background:var(--surface);}
+.voter-result{margin-top:1rem;display:none;}
+.result-card{border-radius:12px;padding:1.2rem;border:1px solid;}
+.result-card.success{background:rgba(34,197,94,0.08);border-color:rgba(34,197,94,0.3);color:var(--success);}
+.result-card.error{background:rgba(239,68,68,0.08);border-color:rgba(239,68,68,0.3);color:var(--error);}
+.result-row{display:flex;align-items:center;gap:8px;margin-bottom:0.4rem;font-size:0.9rem;color:var(--text);}
+.result-row strong{color:var(--muted);min-width:130px;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.04em;}
+
+/* Candidate cards in result */
+.cand-mini{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);
+  border-radius:10px;padding:0.6rem 0.8rem;margin-top:0.5rem;
+}
+.cand-logo{width:28px;height:28px;border-radius:50%;background:#fff;padding:2px;object-fit:contain;flex-shrink:0;}
+.cand-info{font-size:0.82rem;}
+.cand-name{font-weight:600;color:var(--text);}
+.cand-party{color:var(--muted);font-size:0.75rem;}
+
+/* ─── Candidate Lookup ─── */
+.cand-grid{display:flex;flex-direction:column;gap:0.75rem;margin-top:1rem;}
+.cand-card{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:12px;padding:1rem 1.2rem;
+  display:flex;align-items:center;gap:12px;
+  transition:all 0.2s;
+}
+.cand-card:hover{border-color:rgba(249,115,22,0.3);background:rgba(249,115,22,0.04);}
+.cand-card-logo{width:36px;height:36px;border-radius:50%;background:#fff;padding:3px;object-fit:contain;flex-shrink:0;}
+.cand-card-body{flex:1;}
+.cand-card-name{font-weight:600;margin-bottom:2px;}
+.cand-card-party{font-size:0.8rem;color:var(--muted);}
+.cand-card-promise{font-size:0.78rem;color:var(--muted);font-style:italic;margin-top:4px;}
+.promise-tag{
+  font-size:0.72rem;padding:0.25rem 0.6rem;border-radius:20px;
+  background:rgba(59,130,246,0.1);border:1px solid rgba(59,130,246,0.2);
+  color:#60a5fa;white-space:nowrap;
+}
+
+/* ─── Tools Grid ─── */
+.tools-section{padding:6rem 0;}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;}
+.tool-card{
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:18px;padding:1.8rem;cursor:pointer;
+  transition:all 0.3s;
+}
+.tool-card:hover{transform:translateY(-6px);border-color:rgba(249,115,22,0.3);box-shadow:0 20px 50px rgba(0,0,0,0.5),0 0 30px rgba(249,115,22,0.08);}
+.tool-icon{
+  width:50px;height:50px;border-radius:14px;
+  background:linear-gradient(135deg,rgba(249,115,22,0.15),rgba(250,204,21,0.1));
+  border:1px solid rgba(249,115,22,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:1.2rem;
+}
+.tool-card h3{font-size:1rem;font-weight:600;margin-bottom:0.4rem;}
+.tool-card p{font-size:0.83rem;color:var(--muted);line-height:1.6;margin-bottom:1.2rem;}
+
+/* ─── FAQ ─── */
+.faq-section{padding:6rem 0;}
+.faq-list{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:0.75rem;}
+.faq-item{background:var(--surface);border:1px solid var(--card-border);border-radius:14px;overflow:hidden;}
+.faq-q{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.2rem 1.5rem;cursor:pointer;user-select:none;
+  font-weight:600;font-size:0.95rem;
+  transition:background 0.2s;
+}
+.faq-q:hover{background:rgba(255,255,255,0.03);}
+.faq-icon{
+  font-size:1.2rem;font-weight:700;color:var(--primary);
+  transition:transform 0.3s;flex-shrink:0;
+}
+.faq-item.open .faq-icon{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height 0.35s ease;}
+.faq-item.open .faq-a{max-height:300px;}
+.faq-a p{padding:0 1.5rem 1.2rem;color:var(--muted);line-height:1.7;font-size:0.9rem;}
+
+/* ─── Modal ─── */
+.modal-overlay{
+  display:none;position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,0.75);backdrop-filter:blur(6px);
+  animation:fadeIn 0.25s ease;overflow-y:auto;
+}
+.modal-overlay.open{display:flex;align-items:flex-start;justify-content:center;padding:2rem;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{
+  background:var(--surface);border:1px solid var(--card-border);
+  border-radius:20px;width:100%;max-width:620px;
+  padding:2rem;box-shadow:0 30px 80px rgba(0,0,0,0.7);
+  margin:auto;position:relative;
+  animation:slideUp 0.3s ease;
+}
+@keyframes slideUp{from{transform:translateY(30px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{
+  position:absolute;top:1rem;right:1rem;
+  width:32px;height:32px;border-radius:50%;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  color:var(--muted);font-size:1.1rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all 0.2s;
+}
+.modal-close:hover{background:rgba(255,255,255,0.12);color:var(--text);}
+.modal-box h2{font-family:'Playfair Display',serif;margin-bottom:0.4rem;}
+.modal-box > p{color:var(--muted);font-size:0.88rem;margin-bottom:1.5rem;}
+
+/* ─── Chatbot ─── */
+.chat-window{
+  height:350px;overflow-y:auto;
+  background:rgba(255,255,255,0.02);border:1px solid var(--border);
+  border-radius:14px;padding:1rem;margin-bottom:1rem;
+  scroll-behavior:smooth;
+}
+.chat-window::-webkit-scrollbar{width:4px;}
+.chat-window::-webkit-scrollbar-track{background:transparent;}
+.chat-window::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+.msg{margin-bottom:0.75rem;display:flex;gap:8px;}
+.msg-bot{justify-content:flex-start;}
+.msg-user{justify-content:flex-end;}
+.msg-bubble{
+  max-width:80%;padding:0.65rem 1rem;border-radius:14px;
+  font-size:0.88rem;line-height:1.55;
+}
+.msg-bot .msg-bubble{
+  background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  border-bottom-left-radius:4px;
+}
+.msg-user .msg-bubble{
+  background:var(--primary);color:#0a0f1e;font-weight:500;
+  border-bottom-right-radius:4px;
+}
+.msg-avatar{
+  width:28px;height:28px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:0.8rem;
+  background:rgba(249,115,22,0.2);border:1px solid rgba(249,115,22,0.3);
+  align-self:flex-end;
+}
+.chat-input-row{display:flex;gap:0.5rem;}
+.chat-input{
+  flex:1;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  color:var(--text);padding:0.7rem 1rem;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;
+  transition:all 0.2s;
+}
+.chat-input:focus{outline:none;border-color:var(--primary);background:rgba(249,115,22,0.04);}
+.typing{
+  display:inline-flex;gap:4px;align-items:center;
+  padding:0.5rem 0.75rem;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;border-bottom-left-radius:4px;
+}
+.typing span{
+  width:6px;height:6px;border-radius:50%;background:var(--muted);
+  animation:typingAnim 1.4s infinite;
+}
+.typing span:nth-child(2){animation-delay:0.2s;}
+.typing span:nth-child(3){animation-delay:0.4s;}
+@keyframes typingAnim{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+/* ─── Eligibility Checker ─── */
+.elig-q{margin-bottom:1.5rem;}
+.elig-q label{display:block;font-weight:600;font-size:0.9rem;margin-bottom:0.5rem;}
+.radio-group{display:flex;gap:0.75rem;}
+.radio-opt{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  padding:0.6rem;border-radius:10px;border:1px solid var(--border);
+  cursor:pointer;font-size:0.85rem;transition:all 0.2s;
+  background:rgba(255,255,255,0.03);
+}
+.radio-opt:hover{border-color:var(--primary);background:rgba(249,115,22,0.06);}
+.radio-opt input{accent-color:var(--primary);}
+.elig-result{
+  padding:1.2rem;border-radius:12px;
+  text-align:center;display:none;
+}
+.elig-result.pass{background:rgba(34,197,94,0.08);border:1px solid rgba(34,197,94,0.3);}
+.elig-result.fail{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.3);}
+.elig-icon{font-size:2.5rem;margin-bottom:0.5rem;}
+
+/* ─── Reminder ─── */
+.reminder-items{display:flex;flex-direction:column;gap:0.5rem;margin-bottom:1.2rem;}
+.reminder-item{
+  display:flex;align-items:center;gap:10px;
+  padding:0.75rem 1rem;border-radius:10px;
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  cursor:pointer;font-size:0.9rem;
+}
+.reminder-item input[type=checkbox]{width:16px;height:16px;accent-color:var(--primary);}
+.reminder-item .ri-icon{font-size:1.2rem;margin-right:4px;}
+
+/* ─── Live Updates ─── */
+.tab-nav{display:flex;gap:0;border-bottom:1px solid var(--border);margin-bottom:1.5rem;}
+.tab-btn{
+  background:none;border:none;
+  padding:0.75rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:0.875rem;
+  color:var(--muted);cursor:pointer;font-weight:500;
+  border-bottom:2px solid transparent;transition:all 0.2s;margin-bottom:-1px;
+}
+.tab-btn:hover{color:var(--text);}
+.tab-btn.active{color:var(--primary);border-bottom-color:var(--primary);}
+.tab-pane{display:none;}
+.tab-pane.active{display:block;}
+.progress-track{height:10px;background:rgba(255,255,255,0.06);border-radius:5px;overflow:hidden;margin:0.5rem 0 1rem;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--primary),#facc15);border-radius:5px;}
+.news-item{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:10px;padding:0.9rem 1rem;margin-bottom:0.75rem;
+}
+.news-item h4{font-size:0.9rem;margin-bottom:0.25rem;}
+.news-item p{font-size:0.8rem;color:var(--muted);margin:0;}
+
+/* ─── Guidance ─── */
+.guidance-select{
+  width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--border);
+  color:var(--text);padding:0.7rem 0.9rem;border-radius:10px;
+  font-family:'DM Sans',sans-serif;font-size:0.9rem;margin-bottom:1rem;
+}
+.guidance-select:focus{outline:none;border-color:var(--primary);}
+.guidance-select option{background:var(--surface);}
+.guidance-result{
+  margin-top:1rem;padding:1.2rem;border-radius:12px;
+  background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.3);
+  display:none;
+}
+.guidance-result h4{color:#a78bfa;margin-bottom:0.5rem;}
+.guidance-result p{color:var(--muted);font-size:0.88rem;margin:0;}
+
+/* ─── Footer ─── */
+footer{
+  border-top:1px solid var(--border);
+  padding:2rem 0;z-index:1;position:relative;
+}
+.footer-inner{
+  display:flex;justify-content:space-between;align-items:center;
+  max-width:1140px;margin:0 auto;padding:0 2rem;
+}
+footer p{color:var(--muted);font-size:0.82rem;margin:0;}
+
+/* ─── Scroll Animation ─── */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* ─── Responsive ─── */
+@media(max-width:768px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;padding:2rem 1rem;}
+  .hero-visual{display:none;}
+  h1{font-size:2.5rem;}
+  nav a{display:none;}
+  .tl-phase{flex-direction:column;}
+  .verify-inputs{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;gap:1rem;text-align:center;}
+  section{padding:4rem 0;}
+}
+</style>
+</head>
+<body>
+
+<!-- Background -->
+<div class="bg-canvas">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+</div>
+
+<!-- Header -->
+<header>
+  <div class="header-inner">
+    <a class="logo" href="#">
+      <div class="logo-dot"></div>
+      ElectAssist
+    </a>
+    <nav>
+      <a href="#timeline" data-i18n="nav_timeline">Timeline</a>
+      <a href="#steps" data-i18n="nav_steps">Steps</a>
+      <a href="#tools" data-i18n="nav_tools">Tools</a>
+      <a href="#faq" data-i18n="nav_faq">FAQ</a>
+      <select class="lang-sel" id="langSel">
+        <option value="en">English</option>
+        <option value="hi">हिंदी</option>
+        <option value="bn">বাংলা</option>
+      </select>
+    </nav>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge"><span class="hero-badge-dot"></span><span data-i18n="badge">Election Guide 2026</span></div>
+      <h1><span data-i18n="h1a">Your Voice.</span><br><span class="text-gradient" data-i18n="h1b">Your Vote.</span><br><span data-i18n="h1c">Our Future.</span></h1>
+      <p class="hero-desc" data-i18n="hero_desc">Navigate the election process with confidence. Verify your status, discover candidates, and cast your vote — all in one place.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="scrollTo('steps')" data-i18n="btn_start">Get Started →</button>
+        <button class="btn btn-ghost" onclick="scrollTo('timeline')" data-i18n="btn_timeline">View Timeline</button>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="voting-card">
+        <div class="vc-header">
+          <div class="vc-icon">🗳️</div>
+          <div><div class="vc-title">West Bengal 2026</div><div class="vc-sub">State Assembly Election</div></div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-num" style="color:var(--primary)">294</div><div class="stat-lbl">Constituencies</div></div>
+          <div class="stat-box"><div class="stat-num" style="color:#60a5fa">7.4Cr</div><div class="stat-lbl">Registered Voters</div></div>
+        </div>
+        <div class="turnout-bar-wrap">
+          <div class="bar-label"><span>Projected Turnout</span><span style="color:var(--primary);font-weight:700">79.2%</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:79.2%"></div></div>
+        </div>
+        <div class="vc-chips">
+          <span class="chip">✅ Registration Open</span>
+          <span class="chip">📅 April 2026</span>
+          <span class="chip">🔒 EVM Voting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Timeline -->
+<section class="timeline-section container reveal" id="timeline">
+  <div class="section-head">
+    <div class="section-label" data-i18n="sec_timeline">The Process</div>
+    <h2 data-i18n="timeline_h2">The Election Timeline</h2>
+    <p data-i18n="timeline_p">A complete overview of how an election unfolds — from preparation to results.</p>
+  </div>
+  <div class="tl-tabs">
+    <button class="tl-tab active" data-phase="1" data-i18n="btn_prep">📝 Preparation</button>
+    <button class="tl-tab" data-phase="2" data-i18n="btn_camp">📢 Campaigns</button>
+    <button class="tl-tab" data-phase="3" data-i18n="btn_vote">🗳️ Voting</button>
+    <button class="tl-tab" data-phase="4" data-i18n="btn_res">📊 Results</button>
+  </div>
+  <div class="tl-panel">
+    <div class="tl-phase active" id="phase-1">
+      <div class="tl-phase-icon">📝</div>
+      <div class="tl-phase-content">
+        <p class="phase-date" data-i18n="p1_date">Months Before Election Day</p>
+        <h3 data-i18n="p1_h3">Preparation & Registration</h3>
+        <p data-i18n="p1_desc">Electoral rolls are updated and election dates are announced. Eligible citizens must ensure they are registered to vote before the deadline.</p>
+        <ul class="tl-list">
+          <li data-i18n="p1_li1">Voter registration drives across constituencies</li>
+          <li data-i18n="p1_li2">Official announcement of election schedule</li>
+          <li data-i18n="p1_li3">Filing of nominations by candidates</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-phase" id="phase-2">
+      <div class="tl-phase-icon">📢</div>
+      <div class="tl-phase-content">
+        <p class="phase-date" data-i18n="p2_date">Weeks Before Voting</p>
+        <h3 data-i18n="p2_h3">Campaigning Period</h3>
+        <p data-i18n="p2_desc">Candidates and parties campaign to share platforms and win voter support. Strict spending and conduct guidelines apply throughout.</p>
+        <ul class="tl-list">
+          <li data-i18n="p2_li1">Public rallies, debates, and town halls</li>
+          <li data-i18n="p2_li2">Release of official party manifestos</li>
+          <li data-i18n="p2_li3">Campaign silence period 48 hrs before polling</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-phase" id="phase-3">
+      <div class="tl-phase-icon">🗳️</div>
+      <div class="tl-phase-content">
+        <p class="phase-date" data-i18n="p3_date">Election Day</p>
+        <h3 data-i18n="p3_h3">Voting Day</h3>
+        <p data-i18n="p3_desc">Registered voters head to their assigned polling booths with valid ID. The process is conducted under strict Election Commission oversight.</p>
+        <ul class="tl-list">
+          <li data-i18n="p3_li1">Polling booths open at 7 AM</li>
+          <li data-i18n="p3_li2">Identity verification of every voter</li>
+          <li data-i18n="p3_li3">Secret EVM-based ballot casting</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-phase" id="phase-4">
+      <div class="tl-phase-icon">📊</div>
+      <div class="tl-phase-content">
+        <p class="phase-date" data-i18n="p4_date">Post Election</p>
+        <h3 data-i18n="p4_h3">Results & Transition</h3>
+        <p data-i18n="p4_desc">Votes are counted under strict supervision. Official results are declared and the winning government is sworn in.</p>
+        <ul class="tl-list">
+          <li data-i18n="p4_li1">Secure counting of all ballots</li>
+          <li data-i18n="p4_li2">Official declaration of winners by ECI</li>
+          <li data-i18n="p4_li3">Formation of new government and swearing-in</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Steps Wizard -->
+<section class="steps-section reveal" id="steps">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-label">Your Journey</div>
+      <h2 data-i18n="steps_h2">Step-by-Step Guide</h2>
+      <p data-i18n="steps_p">Everything you need to do before, during, and after election day.</p>
+    </div>
+    <div class="wizard-progress">
+      <div class="step-dot active" id="sd-0">1</div>
+      <div class="step-connector" id="sc-0"></div>
+      <div class="step-dot" id="sd-1">2</div>
+      <div class="step-connector" id="sc-1"></div>
+      <div class="step-dot" id="sd-2">3</div>
+      <div class="step-connector" id="sc-2"></div>
+      <div class="step-dot" id="sd-3">4</div>
+    </div>
+    <div class="wizard-panels">
+      <!-- Step 1 -->
+      <div class="wizard-panel active" id="wp-0">
+        <div class="wizard-card">
+          <h3 data-i18n="s1_h3">Check Eligibility & Register</h3>
+          <p data-i18n="s1_p">Ensure you meet the requirements and are officially on the electoral roll.</p>
+          <ul class="check-list">
+            <li><input type="checkbox"> <span data-i18n="s1_cb1">Meet the minimum age requirement (18+)</span></li>
+            <li><input type="checkbox"> <span data-i18n="s1_cb2">Hold valid Indian citizenship</span></li>
+            <li><input type="checkbox"> <span data-i18n="s1_cb3">Submit voter registration before deadline</span></li>
+          </ul>
+          <div class="section-label" style="margin-bottom:0.75rem;font-size:0.72rem;" data-i18n="voter_verify_title">Verify Your Electoral Roll Status</div>
+          <div class="verify-inputs">
+            <div class="input-wrap"><label data-i18n="lbl_vid">Voter ID</label><input type="text" id="voterIdInput" placeholder="e.g. ABC1234567"></div>
+            <div class="input-wrap"><label data-i18n="lbl_partno">Part Number</label><input type="text" id="partNoInput" placeholder="e.g. 159"></div>
+          </div>
+          <button class="btn btn-primary btn-sm" id="verifyBtn" data-i18n="btn_verify">Verify Status</button>
+          <div class="voter-result" id="voterResult"></div>
+          <div class="wizard-nav">
+            <button class="btn btn-primary" onclick="goStep(1)" data-i18n="btn_next">Next Step →</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 2 -->
+      <div class="wizard-panel" id="wp-1">
+        <div class="wizard-card">
+          <h3 data-i18n="s2_h3">Know Your Candidates</h3>
+          <p data-i18n="s2_p">An informed voter is a powerful voter. Research who is standing in your area.</p>
+          <div class="input-wrap" style="margin-bottom:1rem;">
+            <label data-i18n="lbl_const">Your Constituency</label>
+            <select id="constSelect" class="guidance-select" style="margin-bottom:0;">
+              <option value="" data-i18n="opt_select">-- Select Constituency --</option>
+              <option value="159">Bhabanipur (Part 159)</option>
+              <option value="210">Nandigram (Part 210)</option>
+              <option value="150">Jadavpur (Part 150)</option>
+              <option value="158">Kolkata Port (Part 158)</option>
+              <option value="26">Siliguri (Part 26)</option>
+              <option value="276">Durgapur West (Part 276)</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="searchCandBtn" data-i18n="btn_search">Search Candidates</button>
+          <div id="candResults" class="cand-grid" style="display:none;"></div>
+          <div class="wizard-nav">
+            <button class="btn btn-ghost" onclick="goStep(0)" data-i18n="btn_back">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(2)" data-i18n="btn_next">Next Step →</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 3 -->
+      <div class="wizard-panel" id="wp-2">
+        <div class="wizard-card">
+          <h3 data-i18n="s3_h3">Prepare for Election Day</h3>
+          <p data-i18n="s3_p">Plan ahead so nothing stops you from casting your vote.</p>
+          <ul class="check-list">
+            <li><input type="checkbox"> <span data-i18n="s3_cb1">Locate your assigned polling booth</span></li>
+            <li><input type="checkbox"> <span data-i18n="s3_cb2">Check polling hours (typically 7 AM – 6 PM)</span></li>
+            <li><input type="checkbox"> <span data-i18n="s3_cb3">Gather valid photo ID (Voter ID / Aadhaar / Passport)</span></li>
+            <li><input type="checkbox"> <span data-i18n="s3_cb4">Plan your travel to the polling station</span></li>
+          </ul>
+          <a class="btn btn-ghost btn-sm" href="https://electoralsearch.eci.gov.in/" target="_blank" style="display:inline-flex;margin-top:0.5rem;" data-i18n="btn_eci">🔗 Official ECI Portal ↗</a>
+          <div class="wizard-nav">
+            <button class="btn btn-ghost" onclick="goStep(1)" data-i18n="btn_back">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(3)" data-i18n="btn_next">Next Step →</button>
+          </div>
+        </div>
+      </div>
+      <!-- Step 4 -->
+      <div class="wizard-panel" id="wp-3">
+        <div class="wizard-card" style="text-align:center;">
+          <div style="font-size:4rem;margin-bottom:1rem;">🎉</div>
+          <h3 data-i18n="s4_h3">Cast Your Vote!</h3>
+          <p style="max-width:420px;margin:0 auto 1.5rem;" data-i18n="s4_p">You're all set! Show your ID at the polling station, verify your name, and press the button on the EVM. Your vote matters.</p>
+          <p style="font-size:0.85rem;color:var(--primary);font-weight:600;" data-i18n="s4_sub">Your vote is your voice. Exercise it proudly.</p>
+          <div class="wizard-nav" style="justify-content:center;">
+            <button class="btn btn-ghost" onclick="goStep(2)" data-i18n="btn_back">← Back</button>
+            <button class="btn btn-primary" onclick="goStep(0)" data-i18n="btn_restart">Start Over</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tools -->
+<section class="tools-section container reveal" id="tools">
+  <div class="section-head">
+    <div class="section-label">Quick Tools</div>
+    <h2 data-i18n="tools_h2">Voter Toolkit</h2>
+    <p data-i18n="tools_p">Everything you need in one click.</p>
+  </div>
+  <div class="tools-grid">
+    <div class="tool-card" onclick="openModal('eligModal')">
+      <div class="tool-icon">✅</div>
+      <h3 data-i18n="tool1_h">Eligibility Checker</h3>
+      <p data-i18n="tool1_p">Find out instantly if you qualify to vote in this election.</p>
+      <button class="btn btn-ghost btn-sm" data-i18n="btn_check">Check Now</button>
+    </div>
+    <div class="tool-card" onclick="openModal('chatbotModal')">
+      <div class="tool-icon">🤖</div>
+      <h3 data-i18n="tool2_h">AI Election Assistant</h3>
+      <p data-i18n="tool2_p">Ask any question about elections — powered by Claude AI.</p>
+      <button class="btn btn-ghost btn-sm" data-i18n="btn_chat">Ask Now</button>
+    </div>
+    <div class="tool-card" onclick="openModal('guidanceModal')">
+      <div class="tool-icon">🧭</div>
+      <h3 data-i18n="tool3_h">Voter Guidance</h3>
+      <p data-i18n="tool3_p">Get personalized candidate recommendations based on your priorities.</p>
+      <button class="btn btn-ghost btn-sm" data-i18n="btn_guide">Get Guidance</button>
+    </div>
+    <div class="tool-card" onclick="openModal('updatesModal')">
+      <div class="tool-icon">📡</div>
+      <h3 data-i18n="tool4_h">Live Updates</h3>
+      <p data-i18n="tool4_p">Simulated real-time voter turnout, results, and news.</p>
+      <button class="btn btn-ghost btn-sm" data-i18n="btn_live">View Updates</button>
+    </div>
+    <div class="tool-card" onclick="openModal('reminderModal')">
+      <div class="tool-icon">🔔</div>
+      <h3 data-i18n="tool5_h">Set Reminders</h3>
+      <p data-i18n="tool5_p">Never miss a key election deadline or polling day.</p>
+      <button class="btn btn-ghost btn-sm" data-i18n="btn_remind">Set Reminder</button>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section container reveal" id="faq">
+  <div class="section-head">
+    <div class="section-label">Common Questions</div>
+    <h2 data-i18n="faq_h2">Frequently Asked Questions</h2>
+    <p data-i18n="faq_p">Quick answers to what voters ask most.</p>
+  </div>
+  <div class="faq-list" id="faqList"></div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      ElectAssist
+    </div>
+    <p>© 2026 ElectAssist — For informational purposes only. Not affiliated with ECI.</p>
+  </div>
+</footer>
+
+<!-- ─── MODALS ─── -->
+
+<!-- Eligibility Modal -->
+<div class="modal-overlay" id="eligModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('eligModal')">✕</button>
+    <h2 data-i18n="elig_title">Eligibility Checker</h2>
+    <p data-i18n="elig_sub">Answer a few quick questions to see if you're eligible.</p>
+    <div class="elig-q"><label>Are you 18 years or older?</label><div class="radio-group"><label class="radio-opt"><input type="radio" name="age" value="yes"> Yes</label><label class="radio-opt"><input type="radio" name="age" value="no"> No</label></div></div>
+    <div class="elig-q"><label>Are you an Indian citizen?</label><div class="radio-group"><label class="radio-opt"><input type="radio" name="citizen" value="yes"> Yes</label><label class="radio-opt"><input type="radio" name="citizen" value="no"> No</label></div></div>
+    <div class="elig-q"><label>Are you registered in the electoral roll?</label><div class="radio-group"><label class="radio-opt"><input type="radio" name="registered" value="yes"> Yes</label><label class="radio-opt"><input type="radio" name="registered" value="no"> Not yet</label></div></div>
+    <button class="btn btn-primary" onclick="checkEligibility()" style="width:100%;margin-bottom:1rem;">Check My Eligibility</button>
+    <div class="elig-result" id="eligResult"></div>
+  </div>
+</div>
+
+<!-- Chatbot Modal -->
+<div class="modal-overlay" id="chatbotModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('chatbotModal')">✕</button>
+    <h2>🤖 AI Election Assistant</h2>
+    <p style="margin-bottom:1rem;">Powered by Claude — ask anything about elections, voting, or candidates.</p>
+    <div class="chat-window" id="chatWindow">
+      <div class="msg msg-bot">
+        <div class="msg-avatar">🤖</div>
+        <div class="msg-bubble">Namaste! I'm your AI Election Assistant. Ask me anything about voter registration, polling booths, candidates, eligibility, or the election process!</div>
+      </div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Ask a question..." onkeydown="if(event.key==='Enter')sendChat()">
+      <button class="btn btn-primary btn-sm" onclick="sendChat()">Send</button>
+    </div>
+  </div>
+</div>
+
+<!-- Guidance Modal -->
+<div class="modal-overlay" id="guidanceModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('guidanceModal')">✕</button>
+    <h2>🧭 Voter Guidance</h2>
+    <p>Tell us your priorities to get matched with suitable candidates.</p>
+    <label style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:0.5rem;">Your Top Priority</label>
+    <select id="prioritySel" class="guidance-select">
+      <option value="">Select a priority...</option>
+      <option value="education">📚 Education & Literacy</option>
+      <option value="health">🏥 Healthcare</option>
+      <option value="economy">💼 Economy & Jobs</option>
+      <option value="infrastructure">🏗️ Infrastructure</option>
+      <option value="agriculture">🌾 Agriculture</option>
+      <option value="women">👩 Women Empowerment</option>
+    </select>
+    <label style="font-size:0.8rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;display:block;margin-bottom:0.5rem;">Your Constituency</label>
+    <select id="guidanceConst" class="guidance-select">
+      <option value="">Select constituency...</option>
+      <option value="159">Bhabanipur</option>
+      <option value="210">Nandigram</option>
+      <option value="150">Jadavpur</option>
+    </select>
+    <button class="btn btn-primary" onclick="getGuidance()" style="width:100%;">Get My Guidance</button>
+    <div class="guidance-result" id="guidanceResult"></div>
+  </div>
+</div>
+
+<!-- Updates Modal -->
+<div class="modal-overlay" id="updatesModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('updatesModal')">✕</button>
+    <h2>📡 Live Election Updates</h2>
+    <p>Simulated real-time data for West Bengal 2026.</p>
+    <div class="tab-nav">
+      <button class="tab-btn active" onclick="switchTab('turnout',this)">Turnout</button>
+      <button class="tab-btn" onclick="switchTab('results',this)">Results</button>
+      <button class="tab-btn" onclick="switchTab('news',this)">News</button>
+    </div>
+    <div class="tab-pane active" id="turnout-pane">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem;">As of 3:00 PM on election day</p>
+      <div style="margin-bottom:1.2rem;"><div class="bar-label"><span>Overall Turnout</span><span style="color:var(--primary);font-weight:700">62.5%</span></div><div class="progress-track"><div class="progress-fill" style="width:62.5%"></div></div></div>
+      <div style="margin-bottom:1.2rem;"><div class="bar-label"><span>Urban Areas</span><span style="color:#60a5fa;font-weight:700">54.1%</span></div><div class="progress-track"><div class="progress-fill" style="width:54.1%;background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></div></div></div>
+      <div><div class="bar-label"><span>Rural Areas</span><span style="color:#4ade80;font-weight:700">71.8%</span></div><div class="progress-track"><div class="progress-fill" style="width:71.8%;background:linear-gradient(90deg,var(--success),#86efac)"></div></div></div>
+    </div>
+    <div class="tab-pane" id="results-pane">
+      <p style="color:var(--muted);font-size:0.85rem;margin-bottom:1rem;">Early trends (counting in progress)</p>
+      <div style="margin-bottom:1rem;"><div class="bar-label"><span>🌸 TMC</span><span style="font-weight:700">45.2%</span></div><div class="progress-track"><div class="progress-fill" style="width:45.2%;background:linear-gradient(90deg,#14b8a6,#06b6d4)"></div></div></div>
+      <div style="margin-bottom:1rem;"><div class="bar-label"><span>🪷 BJP</span><span style="font-weight:700">38.7%</span></div><div class="progress-track"><div class="progress-fill" style="width:38.7%;background:linear-gradient(90deg,#f97316,#ef4444)"></div></div></div>
+      <div><div class="bar-label"><span>🔴 Left Front</span><span style="font-weight:700">16.1%</span></div><div class="progress-track"><div class="progress-fill" style="width:16.1%;background:linear-gradient(90deg,#ef4444,#dc2626)"></div></div></div>
+    </div>
+    <div class="tab-pane" id="news-pane">
+      <div class="news-item"><h4>🔴 Polling Extended by 2 Hours</h4><p>High turnout prompts ECI to extend polling booths until 8 PM in 12 districts.</p></div>
+      <div class="news-item"><h4>📊 Turnout Hits 65% at 4 PM</h4><p>Highest mid-day turnout recorded in 3 consecutive elections across West Bengal.</p></div>
+      <div class="news-item"><h4>✅ All 94,000 Polling Booths Operational</h4><p>Election Commission confirms smooth functioning with no major incidents reported.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- Reminder Modal -->
+<div class="modal-overlay" id="reminderModal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('reminderModal')">✕</button>
+    <h2>🔔 Set Reminders</h2>
+    <p>Choose which election events you want to be reminded about.</p>
+    <div class="reminder-items">
+      <label class="reminder-item"><span class="ri-icon">📝</span> <span>Voter Registration Deadline</span><input type="checkbox" id="r1" style="margin-left:auto;"></label>
+      <label class="reminder-item"><span class="ri-icon">📢</span> <span>Campaigning Period Start</span><input type="checkbox" id="r2" style="margin-left:auto;"></label>
+      <label class="reminder-item"><span class="ri-icon">🗳️</span> <span>Voting Day Alert</span><input type="checkbox" id="r3" checked style="margin-left:auto;"></label>
+      <label class="reminder-item"><span class="ri-icon">📊</span> <span>Results Declaration</span><input type="checkbox" id="r4" style="margin-left:auto;"></label>
+    </div>
+    <div class="input-wrap" style="margin-bottom:1rem;">
+      <label>Your Email (optional)</label>
+      <input type="email" id="reminderEmail" placeholder="you@example.com">
+    </div>
+    <button class="btn btn-primary" onclick="saveReminders()" style="width:100%;">Save Reminders 🔔</button>
+    <div id="reminderMsg" style="display:none;margin-top:1rem;padding:1rem;border-radius:10px;background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.3);color:var(--success);font-size:0.88rem;"></div>
+  </div>
+</div>
+
+<script>
+// ─────────────── DATA ───────────────
+const VOTERS = [
+  {voterId:"ABC1234567",partNo:"159",name:"Rajesh Kumar",status:"Registered",pollingStation:"Bhabanipur Govt High School, Room 1, Kolkata"},
+  {voterId:"XYZ9876543",partNo:"210",name:"Priya Sharma",status:"Registered",pollingStation:"Nandigram Community Center, Sector 4"},
+  {voterId:"LMN4567890",partNo:"150",name:"Amit Patel",status:"Not Found",pollingStation:""},
+  {voterId:"DEF1122334",partNo:"88",name:"Sneha Gupta",status:"Registered",pollingStation:"Primary School, Block B, Bangalore"}
+];
+
+const CANDIDATES = [
+  {partNo:"159",constituency:"Bhabanipur",candidates:[
+    {name:"Mamata Banerjee",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"Continued development and social welfare schemes."},
+    {name:"Suvendu Adhikari",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Industrial growth and corruption-free governance."},
+    {name:"Adv. Srijeeb Biswas",party:"Communist Party of India (Marxist)",abbr:"CPI(M)",logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/CPI-M-flag.svg",promise:"Labor rights and educational reforms."}
+  ]},
+  {partNo:"210",constituency:"Nandigram",candidates:[
+    {name:"Suvendu Adhikari",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Farmer welfare and local industry boost."},
+    {name:"Pabitra Kar",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"Continuation of state welfare projects."},
+    {name:"Santi Gopal Giri",party:"Communist Party of India",abbr:"CPI",logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/CPI-M-flag.svg",promise:"Agricultural reforms and rural development."}
+  ]},
+  {partNo:"150",constituency:"Jadavpur",candidates:[
+    {name:"Debabrata Majumdar",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"Urban infrastructure and youth employment."},
+    {name:"Sarbari Mukherjee",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Clean city initiatives and security."},
+    {name:"Bikash Ranjan Bhattacharya",party:"Communist Party of India (Marxist)",abbr:"CPI(M)",logo:"https://upload.wikimedia.org/wikipedia/commons/d/d4/CPI-M-flag.svg",promise:"Focus on education and public health."}
+  ]},
+  {partNo:"158",constituency:"Kolkata Port",candidates:[
+    {name:"Firhad Hakim",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"Urban development and minority welfare."},
+    {name:"Awadh Kishore Gupta",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Security and business development."}
+  ]},
+  {partNo:"26",constituency:"Siliguri",candidates:[
+    {name:"Omprakash Mishra",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"North Bengal development."},
+    {name:"Shankar Ghosh",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Infrastructure and tea garden worker welfare."}
+  ]},
+  {partNo:"276",constituency:"Durgapur West",candidates:[
+    {name:"Lakshman Chandra Ghorui",party:"Bharatiya Janata Party",abbr:"BJP",logo:"https://upload.wikimedia.org/wikipedia/commons/1/1e/Bharatiya_Janata_Party_logo.svg",promise:"Industrial revival."},
+    {name:"Pradip Mazumdar",party:"All India Trinamool Congress",abbr:"TMC",logo:"https://upload.wikimedia.org/wikipedia/commons/c/c0/All_India_Trinamool_Congress_symbol.svg",promise:"Agriculture and rural-urban integration."}
+  ]}
+];
+
+const FAQ_DATA = [
+  {q:"Who is eligible to vote in India?",a:"Any Indian citizen aged 18 or above who is enrolled in the electoral roll of their constituency is eligible to vote. You must not be disqualified under any law."},
+  {q:"How do I check if I'm on the electoral roll?",a:"Use the Voter Verification tool above — enter your Voter ID and Part Number. You can also visit the official ECI portal at electoralsearch.eci.gov.in for real-time verification."},
+  {q:"What ID do I need to bring on voting day?",a:"Accepted IDs include: Voter ID card (EPIC), Aadhaar Card, Passport, Driving License, PAN Card, or any photo ID issued by a government authority."},
+  {q:"What is an EVM?",a:"An Electronic Voting Machine (EVM) is the device used in Indian elections. You press a button next to your chosen candidate's name and party symbol to cast your vote."},
+  {q:"Can I vote if I'm away from my home constituency?",a:"You must vote at your registered polling booth. If you've moved, update your registration at your new address before the registration deadline."},
+  {q:"When does campaigning have to stop?",a:"Political campaigning must stop 48 hours before the voting day begins. This is called the 'campaign silence period' enforced by the Election Commission of India."},
+  {q:"How are results counted?",a:"After polling ends, EVMs are sealed and transported to counting centers. On counting day, votes are tallied under strict supervision of election officers and party representatives."}
+];
+
+// ─────────────── I18N ───────────────
+const I18N = {
+  en:{badge:"Election Guide 2026",h1a:"Your Voice.",h1b:"Your Vote.",h1c:"Our Future.",hero_desc:"Navigate the election process with confidence. Verify your status, discover candidates, and cast your vote — all in one place.",btn_start:"Get Started →",btn_timeline:"View Timeline",nav_timeline:"Timeline",nav_steps:"Steps",nav_tools:"Tools",nav_faq:"FAQ",sec_timeline:"The Process",timeline_h2:"The Election Timeline",timeline_p:"A complete overview of how an election unfolds — from preparation to results.",btn_prep:"📝 Preparation",btn_camp:"📢 Campaigns",btn_vote:"🗳️ Voting",btn_res:"📊 Results",p1_date:"Months Before Election Day",p1_h3:"Preparation & Registration",p1_desc:"Electoral rolls are updated and election dates are announced. Eligible citizens must ensure they are registered to vote before the deadline.",p1_li1:"Voter registration drives across constituencies",p1_li2:"Official announcement of election schedule",p1_li3:"Filing of nominations by candidates",p2_date:"Weeks Before Voting",p2_h3:"Campaigning Period",p2_desc:"Candidates and parties campaign to share platforms and win voter support.",p2_li1:"Public rallies, debates, and town halls",p2_li2:"Release of official party manifestos",p2_li3:"Campaign silence period 48 hrs before polling",p3_date:"Election Day",p3_h3:"Voting Day",p3_desc:"Registered voters head to their assigned polling booths with valid ID.",p3_li1:"Polling booths open at 7 AM",p3_li2:"Identity verification of every voter",p3_li3:"Secret EVM-based ballot casting",p4_date:"Post Election",p4_h3:"Results & Transition",p4_desc:"Votes are counted under strict supervision. Official results are declared.",p4_li1:"Secure counting of all ballots",p4_li2:"Official declaration of winners by ECI",p4_li3:"Formation of new government and swearing-in",steps_h2:"Step-by-Step Guide",steps_p:"Everything you need to do before, during, and after election day.",s1_h3:"Check Eligibility & Register",s1_p:"Ensure you meet the requirements and are officially on the electoral roll.",s1_cb1:"Meet the minimum age requirement (18+)",s1_cb2:"Hold valid Indian citizenship",s1_cb3:"Submit voter registration before deadline",voter_verify_title:"Verify Your Electoral Roll Status",lbl_vid:"Voter ID",lbl_partno:"Part Number",btn_verify:"Verify Status",s2_h3:"Know Your Candidates",s2_p:"An informed voter is a powerful voter. Research who is standing in your area.",lbl_const:"Your Constituency",opt_select:"-- Select Constituency --",btn_search:"Search Candidates",s3_h3:"Prepare for Election Day",s3_p:"Plan ahead so nothing stops you from casting your vote.",s3_cb1:"Locate your assigned polling booth",s3_cb2:"Check polling hours (typically 7 AM – 6 PM)",s3_cb3:"Gather valid photo ID (Voter ID / Aadhaar / Passport)",s3_cb4:"Plan your travel to the polling station",btn_eci:"🔗 Official ECI Portal ↗",s4_h3:"Cast Your Vote!",s4_p:"You're all set! Show your ID at the polling station, verify your name, and press the button on the EVM.",s4_sub:"Your vote is your voice. Exercise it proudly.",btn_restart:"Start Over",btn_back:"← Back",btn_next:"Next Step →",tools_h2:"Voter Toolkit",tools_p:"Everything you need in one click.",tool1_h:"Eligibility Checker",tool1_p:"Find out instantly if you qualify to vote.",tool2_h:"AI Election Assistant",tool2_p:"Ask anything about elections — powered by Claude AI.",tool3_h:"Voter Guidance",tool3_p:"Personalized candidate recommendations based on your priorities.",tool4_h:"Live Updates",tool4_p:"Simulated real-time voter turnout, results, and news.",tool5_h:"Set Reminders",tool5_p:"Never miss a key election deadline or polling day.",btn_check:"Check Now",btn_chat:"Ask Now",btn_guide:"Get Guidance",btn_live:"View Updates",btn_remind:"Set Reminder",faq_h2:"Frequently Asked Questions",faq_p:"Quick answers to what voters ask most.",elig_title:"Eligibility Checker",elig_sub:"Answer a few quick questions to see if you're eligible."},
+  hi:{badge:"चुनाव गाइड 2026",h1a:"आपकी आवाज़।",h1b:"आपका वोट।",h1c:"हमारा भविष्य।",hero_desc:"चुनाव प्रक्रिया को आसानी से समझें। अपनी स्थिति सत्यापित करें, उम्मीदवारों को जानें, और आत्मविश्वास के साथ वोट करें।",btn_start:"शुरू करें →",btn_timeline:"टाइमलाइन देखें",nav_timeline:"टाइमलाइन",nav_steps:"आपके कदम",nav_tools:"टूल्स",nav_faq:"सवाल-जवाब",steps_h2:"चरण-दर-चरण मार्गदर्शिका",steps_p:"चुनाव के पहले, दौरान और बाद में क्या करें।",faq_h2:"अक्सर पूछे जाने वाले सवाल",faq_p:"वोटरों के सबसे सामान्य सवालों के जवाब।",btn_verify:"स्थिति सत्यापित करें",btn_next:"अगला कदम →",btn_back:"← वापस",voter_verify_title:"मतदाता सूची स्थिति जाँचें",lbl_vid:"मतदाता ID",lbl_partno:"भाग संख्या"},
+  bn:{badge:"নির্বাচন গাইড ২০২৬",h1a:"আপনার কণ্ঠস্বর।",h1b:"আপনার ভোট।",h1c:"আমাদের ভবিষ্যৎ।",hero_desc:"নির্বাচন প্রক্রিয়া সহজে বুঝুন। আপনার অবস্থা যাচাই করুন এবং আত্মবিশ্বাসের সাথে ভোট দিন।",btn_start:"শুরু করুন →",btn_timeline:"টাইমলাইন দেখুন",nav_timeline:"টাইমলাইন",nav_steps:"আপনার পদক্ষেপ",nav_tools:"টুলস",nav_faq:"প্রশ্নোত্তর",steps_h2:"ধাপে ধাপে গাইড",steps_p:"নির্বাচনের আগে, সময় এবং পরে কী করবেন।",faq_h2:"সচরাচর জিজ্ঞাসা",faq_p:"ভোটাররা সবচেয়ে বেশি যা জিজ্ঞেস করেন।",btn_verify:"স্ট্যাটাস যাচাই করুন",btn_next:"পরবর্তী ধাপ →",btn_back:"← পেছনে",voter_verify_title:"ভোটার তালিকা স্ট্যাটাস যাচাই",lbl_vid:"ভোটার ID",lbl_partno:"অংশ নম্বর"}
+};
+
+let currentLang = 'en';
+
+function t(key){return (I18N[currentLang]&&I18N[currentLang][key])||I18N.en[key]||key;}
+
+function applyI18N(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>{
+    const k=el.getAttribute('data-i18n');
+    const v=t(k);
+    if(v) el.textContent=v;
+  });
+}
+
+document.getElementById('langSel').addEventListener('change',e=>{
+  currentLang=e.target.value;
+  applyI18N();
+});
+
+// ─────────────── SCROLL HELPER ───────────────
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'});}
+
+// ─────────────── TIMELINE ───────────────
+document.querySelectorAll('.tl-tab').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.tl-tab').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.tl-phase').forEach(p=>p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('phase-'+btn.dataset.phase)?.classList.add('active');
+  });
+});
+
+// ─────────────── WIZARD ───────────────
+function goStep(n){
+  document.querySelectorAll('.wizard-panel').forEach((p,i)=>p.classList.toggle('active',i===n));
+  for(let i=0;i<4;i++){
+    const dot=document.getElementById('sd-'+i);
+    dot.classList.remove('active','done');
+    dot.textContent=i+1;
+    if(i<n){dot.classList.add('done');dot.textContent='✓';}
+    else if(i===n)dot.classList.add('active');
+    if(i<3){
+      const conn=document.getElementById('sc-'+i);
+      conn.classList.toggle('done',i<n);
+    }
+  }
+  document.getElementById('steps')?.scrollIntoView({behavior:'smooth'});
+}
+
+// ─────────────── VOTER VERIFICATION ───────────────
+document.getElementById('verifyBtn').addEventListener('click',()=>{
+  const vid=document.getElementById('voterIdInput').value.trim().toUpperCase();
+  const pno=document.getElementById('partNoInput').value.trim();
+  const resultEl=document.getElementById('voterResult');
+  resultEl.style.display='block';
+  if(!vid||!pno){
+    resultEl.innerHTML=`<div class="result-card error">⚠️ Please enter both Voter ID and Part Number.</div>`;
+    return;
+  }
+  const voter=VOTERS.find(v=>v.voterId===vid&&v.partNo===pno);
+  if(!voter){
+    resultEl.innerHTML=`<div class="result-card error"><div style="font-size:1.3rem;margin-bottom:0.5rem;">❌</div><strong>Record Not Found</strong><p style="margin:0.25rem 0 0;font-size:0.83rem;color:var(--muted)">No record matches these details. Try the official ECI portal.</p></div>`;
+    return;
+  }
+  if(voter.status!=='Registered'){
+    resultEl.innerHTML=`<div class="result-card error"><div style="font-size:1.3rem;margin-bottom:0.5rem;">⚠️</div><strong>Not Registered</strong><p style="margin:0.25rem 0 0;font-size:0.83rem;color:var(--muted)">This voter ID was found but is not registered. Please visit your local BLO office.</p></div>`;
+    return;
+  }
+  // Find candidates for this part
+  const partData=CANDIDATES.find(c=>c.partNo===pno);
+  let candHtml='';
+  if(partData){
+    candHtml=`<hr style="border:0;border-top:1px solid rgba(34,197,94,0.2);margin:0.75rem 0;"><p style="font-size:0.78rem;font-weight:700;color:var(--success);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Candidates in ${partData.constituency}</p>`+
+      partData.candidates.map(c=>`<div class="cand-mini"><img class="cand-logo" src="${c.logo}" alt="${c.abbr}"><div class="cand-info"><div class="cand-name">${c.name}</div><div class="cand-party">${c.abbr}</div></div></div>`).join('');
+  }
+  resultEl.innerHTML=`<div class="result-card success">
+    <div style="font-size:1.3rem;margin-bottom:0.75rem;">✅ <strong>Verified — Registered</strong></div>
+    <div class="result-row"><strong>Name</strong>${voter.name}</div>
+    <div class="result-row"><strong>Polling Station</strong>${voter.pollingStation||'—'}</div>
+    ${candHtml}
+  </div>`;
+});
+
+// ─────────────── CANDIDATE SEARCH ───────────────
+document.getElementById('searchCandBtn').addEventListener('click',()=>{
+  const pno=document.getElementById('constSelect').value;
+  const res=document.getElementById('candResults');
+  if(!pno){res.style.display='none';return;}
+  const data=CANDIDATES.find(c=>c.partNo===pno);
+  if(!data){res.style.display='flex';res.innerHTML='<p style="color:var(--muted);font-size:0.88rem;">No candidates found for this constituency.</p>';return;}
+  res.style.display='flex';
+  res.innerHTML=data.candidates.map(c=>`
+    <div class="cand-card">
+      <img class="cand-card-logo" src="${c.logo}" alt="${c.abbr}">
+      <div class="cand-card-body">
+        <div class="cand-card-name">${c.name}</div>
+        <div class="cand-card-party">${c.party}</div>
+        <div class="cand-card-promise">"${c.promise}"</div>
+      </div>
+      <span class="promise-tag">${c.abbr}</span>
+    </div>
+  `).join('');
+});
+
+// ─────────────── FAQ ───────────────
+(function buildFaq(){
+  const list=document.getElementById('faqList');
+  FAQ_DATA.forEach(item=>{
+    const el=document.createElement('div');
+    el.className='faq-item';
+    el.innerHTML=`<div class="faq-q"><span>${item.q}</span><span class="faq-icon">+</span></div><div class="faq-a"><p>${item.a}</p></div>`;
+    el.querySelector('.faq-q').addEventListener('click',()=>{
+      const wasOpen=el.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(f=>f.classList.remove('open'));
+      if(!wasOpen)el.classList.add('open');
+    });
+    list.appendChild(el);
+  });
+})();
+
+// ─────────────── MODAL ───────────────
+function openModal(id){document.getElementById(id).classList.add('open');}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});
+});
+
+// ─────────────── ELIGIBILITY ───────────────
+function checkEligibility(){
+  const age=document.querySelector('input[name="age"]:checked')?.value;
+  const citizen=document.querySelector('input[name="citizen"]:checked')?.value;
+  const reg=document.querySelector('input[name="registered"]:checked')?.value;
+  const res=document.getElementById('eligResult');
+  if(!age||!citizen){res.style.display='block';res.className='elig-result fail';res.innerHTML='<div class="elig-icon">⚠️</div><strong>Please answer all questions.</strong>';return;}
+  const eligible=age==='yes'&&citizen==='yes';
+  res.style.display='block';
+  if(eligible){
+    res.className='elig-result pass';
+    res.innerHTML=`<div class="elig-icon">✅</div><strong style="color:var(--success)">You are eligible to vote!</strong><p style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted)">${reg==='yes'?'You are registered. Great — check your polling booth location.':'You are not yet registered. Visit electoralsearch.eci.gov.in to register before the deadline.'}</p>`;
+  } else {
+    res.className='elig-result fail';
+    res.innerHTML=`<div class="elig-icon">❌</div><strong style="color:var(--error)">You are not eligible to vote.</strong><p style="margin-top:0.5rem;font-size:0.85rem;color:var(--muted)">${age==='no'?'You must be at least 18 years old to vote.':'Indian citizenship is required to vote in national/state elections.'}</p>`;
+  }
+}
+
+// ─────────────── VOTER GUIDANCE ───────────────
+function getGuidance(){
+  const priority=document.getElementById('prioritySel').value;
+  const partNo=document.getElementById('guidanceConst').value;
+  const res=document.getElementById('guidanceResult');
+  if(!priority||!partNo){res.style.display='block';res.innerHTML='<h4>⚠️ Please select both a priority and constituency.</h4>';return;}
+  const partData=CANDIDATES.find(c=>c.partNo===partNo);
+  if(!partData){res.style.display='block';res.innerHTML='<h4>No data for this constituency.</h4>';return;}
+  const matchMap={education:['TMC','CPI(M)','CPI'],health:['TMC','CPI(M)'],economy:['BJP','TMC'],infrastructure:['BJP','TMC'],agriculture:['CPI','CPI(M)'],women:['TMC','BJP']};
+  const preferred=matchMap[priority]||[];
+  const sorted=[...partData.candidates].sort((a,b)=>preferred.includes(a.abbr)?-1:preferred.includes(b.abbr)?1:0);
+  const best=sorted[0];
+  res.style.display='block';
+  res.innerHTML=`<h4>🎯 Best Match for Your Priority</h4><p>Based on your interest in <strong>${priority}</strong>, <strong>${best.name}</strong> (${best.abbr}) in ${partData.constituency} aligns most closely: "${best.promise}"</p><p style="margin-top:0.5rem;font-size:0.75rem;color:var(--muted)">This is a non-partisan suggestion based on published candidate promises. Always research further before voting.</p>`;
+}
+
+// ─────────────── REMINDERS ───────────────
+function saveReminders(){
+  const msg=document.getElementById('reminderMsg');
+  msg.style.display='block';
+  msg.textContent='🔔 Reminders saved! You will be notified about your selected events. (Demo only — no actual notifications sent.)';
+}
+
+// ─────────────── LIVE UPDATES TABS ───────────────
+function switchTab(id,btn){
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id+'-pane')?.classList.add('active');
+  if(btn)btn.classList.add('active');
+}
+
+// ─────────────── AI CHATBOT (with web search) ───────────────
+const chatHistory=[];
+
+async function sendChat(){
+  const input=document.getElementById('chatInput');
+  const msg=input.value.trim();
+  if(!msg)return;
+  input.value='';
+  addChatMsg(msg,'user');
+  chatHistory.push({role:'user',content:msg});
+  const typingId=addTyping();
+  try{
+    // First call — may trigger web_search tool use
+    const body={
+      model:'claude-sonnet-4-20250514',
+      max_tokens:1000,
+      system:`You are ElectAssist, a helpful AI election assistant for Indian elections — especially West Bengal 2026 State Assembly Elections. Today's date is ${new Date().toDateString()}.
+
+Use your web_search tool whenever you need current information: recent election news, candidate updates, polling schedules, ECI announcements, voter registration deadlines, or anything that may have changed recently. Always search before answering questions about live/recent election data.
+
+After searching, give a clear, friendly, concise answer (3-5 sentences). Be politically neutral — never favor any party. Cite where info came from when using search results. If asked something unrelated to elections, politely redirect.`,
+      tools:[{type:'web_search_20250305',name:'web_search'}],
+      messages:chatHistory
+    };
+
+    let res=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify(body)
+    });
+    let data=await res.json();
+
+    // Agentic loop — keep going while Claude wants to use tools
+    let loopMessages=[...chatHistory];
+    while(data.stop_reason==='tool_use'){
+      // Show "searching..." indicator
+      updateTypingLabel(typingId,'🔍 Searching the web...');
+
+      // Build assistant message with all content blocks
+      loopMessages=[...loopMessages,{role:'assistant',content:data.content}];
+
+      // Build tool results for every tool_use block
+      const toolResults=data.content
+        .filter(b=>b.type==='tool_use')
+        .map(b=>({type:'tool_result',tool_use_id:b.id,content:b.content||''}));
+
+      loopMessages=[...loopMessages,{role:'user',content:toolResults}];
+
+      // Follow-up call with results
+      updateTypingLabel(typingId,'💭 Thinking...');
+      res=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...body,messages:loopMessages})
+      });
+      data=await res.json();
+    }
+
+    removeTyping(typingId);
+
+    // Extract final text reply
+    const reply=data.content?.filter(b=>b.type==='text').map(b=>b.text).join('\n\n')
+      || 'Sorry, I couldn\'t get a response. Please try again.';
+
+    addChatMsg(reply,'bot');
+    // Push the full final exchange into history
+    chatHistory.push({role:'assistant',content:data.content});
+
+  }catch(err){
+    console.error(err);
+    removeTyping(typingId);
+    addChatMsg('Sorry, there was a connection error. Please try again.','bot');
+  }
+}
+
+function addChatMsg(text,role){
+  const win=document.getElementById('chatWindow');
+  const div=document.createElement('div');
+  div.className=`msg msg-${role}`;
+  div.innerHTML=role==='bot'
+    ?`<div class="msg-avatar">🤖</div><div class="msg-bubble">${escHtml(text)}</div>`
+    :`<div class="msg-bubble">${escHtml(text)}</div>`;
+  win.appendChild(div);
+  win.scrollTop=win.scrollHeight;
+}
+
+function addTyping(){
+  const win=document.getElementById('chatWindow');
+  const id='typing-'+Date.now();
+  const div=document.createElement('div');
+  div.className='msg msg-bot';
+  div.id=id;
+  div.innerHTML=`<div class="msg-avatar">🤖</div><div style="display:flex;flex-direction:column;gap:4px;"><span class="typing-label" style="font-size:0.72rem;color:var(--muted);">Thinking...</span><div class="typing"><span></span><span></span><span></span></div></div>`;
+  win.appendChild(div);
+  win.scrollTop=win.scrollHeight;
+  return id;
+}
+
+function removeTyping(id){document.getElementById(id)?.remove();}
+function updateTypingLabel(id,label){const el=document.getElementById(id);if(el){const lbl=el.querySelector('.typing-label');if(lbl)lbl.textContent=label;}}
+function escHtml(s){const d=document.createElement('div');d.textContent=s;return d.innerHTML;}
+
+// ─────────────── REVEAL ON SCROLL ───────────────
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');revObs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>revObs.observe(el));
+
+// Init
+applyI18N();
+</script>
+</body>
+</html>
